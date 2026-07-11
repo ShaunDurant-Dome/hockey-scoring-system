@@ -137,6 +137,10 @@
       <!-- Schedule Add Match Form -->
       <div class="schedule-form glass-panel">
         <div class="form-group">
+          <label for="sched-date">Match Date</label>
+          <input type="date" id="sched-date">
+        </div>
+        <div class="form-group">
           <label for="sched-time">Match Time</label>
           <input type="text" id="sched-time" placeholder="e.g. 18:00" value="18:00">
         </div>
@@ -166,6 +170,7 @@
         <table class="schedule-table">
           <thead>
             <tr>
+              <th>Date</th>
               <th>Time</th>
               <th>Court</th>
               <th>Matchup</th>
@@ -290,27 +295,32 @@
       }
     }
 
+    // Set default date picker to today
+    document.getElementById('sched-date').valueAsDate = new Date();
+
     // Add match to schedule handler
     document.getElementById('btn-add-match').addEventListener('click', () => {
+      const date = document.getElementById('sched-date').value;
       const time = document.getElementById('sched-time').value.trim();
       const courtId = document.getElementById('sched-court').value;
       const teamA = document.getElementById('sched-teamA').value.trim();
       const teamB = document.getElementById('sched-teamB').value.trim();
 
-      if (!time || !teamA || !teamB) {
-        alert("Please fill in the Time, Home Team, and Away Team fields.");
+      if (!date || !time || !teamA || !teamB) {
+        alert("Please fill in the Date, Time, Home Team, and Away Team fields.");
         return;
       }
 
       sendAction({
         action: 'add_match',
+        date: date,
         time: time,
         courtId: courtId,
         teamA: teamA,
         teamB: teamB
       });
 
-      // Clear input fields (keep time)
+      // Clear input fields (keep time/date)
       document.getElementById('sched-teamA').value = '';
       document.getElementById('sched-teamB').value = '';
     });
@@ -345,10 +355,14 @@
       // 2. Render schedule table
       const scheduleTbody = document.getElementById('admin-schedule-tbody');
       if (matches.length === 0) {
-        scheduleTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No matches scheduled. Use the form above to add games.</td></tr>`;
+        scheduleTbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No matches scheduled. Use the form above to add games.</td></tr>`;
       } else {
-        // Sort matches by time
-        const sortedMatches = [...matches].sort((a, b) => a.time.localeCompare(b.time));
+        // Sort matches by date then time
+        const sortedMatches = [...matches].sort((a, b) => {
+          const dateCompare = (a.date || '').localeCompare(b.date || '');
+          if (dateCompare !== 0) return dateCompare;
+          return a.time.localeCompare(b.time);
+        });
 
         scheduleTbody.innerHTML = sortedMatches.map(m => {
           let badgeClass = 'status-badge scheduled';
@@ -376,6 +390,7 @@
 
           return `
             <tr>
+              <td style="font-weight: 600; color: var(--text-muted);">${m.date || ''}</td>
               <td style="font-weight: bold; color: var(--accent-amber);">${m.time}</td>
               <td>Court ${m.courtId}</td>
               <td style="font-weight: 600;">${m.teamA} vs ${m.teamB}</td>

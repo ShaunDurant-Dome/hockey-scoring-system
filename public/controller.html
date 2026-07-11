@@ -256,13 +256,17 @@
           (m.courtId === courtId || m.status === 'scheduled')
         );
 
-        // Sort relevant matches by scheduled time
-        relevantMatches.sort((a, b) => a.time.localeCompare(b.time));
+        // Sort relevant matches by Date then Time
+        relevantMatches.sort((a, b) => {
+          const dateCompare = (a.date || '').localeCompare(b.date || '');
+          if (dateCompare !== 0) return dateCompare;
+          return a.time.localeCompare(b.time);
+        });
 
         relevantMatches.forEach(m => {
           const option = document.createElement('option');
           option.value = m.id;
-          option.textContent = `[${m.time}] ${m.teamA} vs ${m.teamB} (${m.status === 'live' ? 'ACTIVE' : 'Scheduled'})`;
+          option.textContent = `[${m.date || ''} ${m.time}] ${m.teamA} vs ${m.teamB} (${m.status === 'live' ? 'ACTIVE' : 'Scheduled'})`;
           selectScheduled.appendChild(option);
         });
 

@@ -259,6 +259,7 @@ wss.on('connection', (ws) => {
         case 'add_match':
           const newMatch = {
             id: 'm_' + Date.now() + '_' + Math.floor(Math.random()*1000),
+            date: data.date || new Date().toISOString().split('T')[0],
             time: data.time || '18:00',
             courtId: parseInt(data.courtId) || 1,
             teamA: data.teamA || `Team A`,

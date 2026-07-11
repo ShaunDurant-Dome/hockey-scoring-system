@@ -132,6 +132,7 @@
         <table class="schedule-table">
           <thead>
             <tr>
+              <th>Date</th>
               <th>Time</th>
               <th>Court</th>
               <th>Matchup</th>
@@ -154,6 +155,7 @@
         <table class="schedule-table">
           <thead>
             <tr>
+              <th>Date</th>
               <th>Time</th>
               <th>Court</th>
               <th>Matchup</th>
@@ -213,20 +215,25 @@
       const scheduledMatches = matches.filter(m => m.status !== 'completed');
       const completedMatches = matches.filter(m => m.status === 'completed');
 
-      // Sort by time
-      const timeSorter = (a, b) => a.time.localeCompare(b.time);
-      scheduledMatches.sort(timeSorter);
-      completedMatches.sort(timeSorter);
+      // Sort by Date then Time
+      const matchSorter = (a, b) => {
+        const dateCompare = (a.date || '').localeCompare(b.date || '');
+        if (dateCompare !== 0) return dateCompare;
+        return a.time.localeCompare(b.time);
+      };
+      scheduledMatches.sort(matchSorter);
+      completedMatches.sort(matchSorter);
 
       // Render Schedule
       if (scheduledMatches.length === 0) {
-        scheduleTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No upcoming matches scheduled.</td></tr>`;
+        scheduleTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No upcoming matches scheduled.</td></tr>`;
       } else {
         scheduleTbody.innerHTML = scheduledMatches.map(m => {
           const statusText = m.status === 'live' ? 'LIVE' : 'Scheduled';
           const badgeClass = m.status === 'live' ? 'status-badge live' : 'status-badge scheduled';
           return `
             <tr>
+              <td style="font-weight: 600; color: var(--text-muted);">${m.date || ''}</td>
               <td style="font-weight: bold; color: var(--accent-amber);">${m.time}</td>
               <td>Court ${m.courtId}</td>
               <td style="font-weight: 600;">${m.teamA} <span style="color: var(--text-muted); font-weight: normal;">vs</span> ${m.teamB}</td>
@@ -238,10 +245,11 @@
 
       // Render Results
       if (completedMatches.length === 0) {
-        resultsTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No results recorded today.</td></tr>`;
+        resultsTbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No results recorded today.</td></tr>`;
       } else {
         resultsTbody.innerHTML = completedMatches.map(m => `
           <tr>
+            <td style="font-weight: 600; color: var(--text-muted);">${m.date || ''}</td>
             <td style="font-weight: bold; color: var(--text-muted);">${m.time}</td>
             <td>Court ${m.courtId}</td>
             <td style="font-weight: 600;">${m.teamA} vs ${m.teamB}</td>
