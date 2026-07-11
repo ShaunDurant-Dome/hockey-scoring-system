@@ -693,8 +693,8 @@ input:focus, select:focus {
 
 .schedule-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 120px;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
   align-items: flex-end;
   background: rgba(0,0,0,0.15);
   padding: 1.5rem;
