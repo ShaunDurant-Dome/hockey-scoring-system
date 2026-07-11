@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Court Remote - Indoor Hockey</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .timer-controls .btn {
+      flex: 1;
+    }
+    .score-control-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,0,0,0.15);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+    }
+    .team-header-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--text-muted);
+      border-radius: 0;
+      padding: 0.2rem 0;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      width: 100%;
+    }
+    .team-header-input:focus {
+      border-bottom-color: var(--accent-indigo);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏑 Court controller</h1>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a href="index.html" class="btn btn-secondary btn-mini">← Hub</a>
+      <div id="connection-status" class="conn-status">CONNECTING...</div>
+    </div>
+  </header>
+
+  <main class="controller-container">
+    <!-- Court Selection Bar -->
+    <div class="court-selector-pill">
+      <a id="pill-1" href="?court=1" class="court-pill">Court 1</a>
+      <a id="pill-2" href="?court=2" class="court-pill">Court 2</a>
+      <a id="pill-3" href="?court=3" class="court-pill">Court 3</a>
+    </div>
+
+    <!-- Match Selector Card -->
+    <div class="glass-panel" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+      <label>Schedule Selector</label>
+      <div style="display: flex; gap: 0.5rem;">
+        <select id="select-scheduled-match" style="flex: 1; min-width: 0;">
+          <option value="">-- No Match Selected (Manual Mode) --</option>
+        </select>
+        <button id="btn-load-scheduled" class="btn btn-primary btn-mini" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Load</button>
+      </div>
+      <div id="active-match-status-banner" style="display: none; padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-align: center; background: rgba(99, 102, 241, 0.15); color: var(--accent-indigo); border: 1px solid rgba(99, 102, 241, 0.2);">
+        Active Match: <span id="lbl-active-match-name">None</span>
+      </div>
+    </div>
+
+    <!-- Match Timer Control Card -->
+    <div class="ctrl-timer-card glass-panel">
+      <label>Match Timer</label>
+      <!-- We ID this as timer-court-X dynamically via javascript -->
+      <div id="timer-display-placeholder" class="ctrl-timer-display">20:00</div>
+      
+      <div class="timer-controls">
+        <button id="btn-toggle-timer" class="btn btn-success">▶ Start</button>
+        <button id="btn-reset-timer" class="btn btn-secondary">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Scoring Control Card -->
+    <div class="ctrl-scoring-card glass-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <label>Live Scorekeeping</label>
+        <span id="period-display" class="court-tv-period" style="font-size: 0.8rem;">1st Half</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <!-- Home Team Block -->
+        <div class="score-control-block">
+          <input type="text" id="input-teamA" class="team-header-input" value="Home" placeholder="Home Team">
+          <div id="scoreA-display" class="score-badge" style="color: var(--accent-indigo);">0</div>
+          <div style="display: flex; gap: 0.5rem; width: 100%;">
+            <button id="btn-scoreA-down" class="btn btn-secondary" style="flex:1; padding: 0.5rem;">-1</button>
+            <button id="btn-scoreA-up" class="btn btn-primary" style="flex:2; padding: 0.5rem; font-size:1.2rem;">+1</button>
+          </div>
+        </div>
+
+        <!-- Away Team Block -->
+        <div class="score-control-block">
+          <input type="text" id="input-teamB" class="team-header-input" value="Away" placeholder="Away Team">
+          <div id="scoreB-display" class="score-badge" style="color: var(--accent-cyan);">0</div>
+          <div style="display: flex; gap: 0.5rem; width: 100%;">
+            <button id="btn-scoreB-down" class="btn btn-secondary" style="flex:1; padding: 0.5rem;">-1</button>
+            <button id="btn-scoreB-up" class="btn btn-primary" style="flex:2; padding: 0.5rem; font-size:1.2rem; background: var(--accent-cyan);">+1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match Configuration Card -->
+    <div class="ctrl-settings-card glass-panel">
+      <label>Match Setup</label>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group">
+          <label for="select-period">Period / Half</label>
+          <select id="select-period">
+            <option value="1st Half">1st Half</option>
+            <option value="Halftime">Halftime</option>
+            <option value="2nd Half">2nd Half</option>
+            <option value="Overtime">Overtime</option>
+            <option value="Shootout">Shootout</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="select-status">Match Status</label>
+          <select id="select-status">
+            <option value="Warmup">Warmup</option>
+            <option value="Live">Live (Clock running)</option>
+            <option value="Halftime">Halftime</option>
+            <option value="Finished">Finished</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem;">
+        <button id="btn-horn" class="btn btn-danger" style="grid-column: span 2; font-size: 1.1rem; padding: 0.8rem;">
+          🚨 TRIGGER COURT BUZZER
+        </button>
+      </div>
+    </div>
+
+    <!-- Submit Final Score Button -->
+    <button id="btn-submit-final" class="btn btn-success" style="margin-top: 1rem; width: 100%; font-size: 1.15rem; padding: 1rem; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); display: none;">
+      🏆 SUBMIT FINAL SCORE & END MATCH
+    </button>
+
+    <button id="btn-reset-court" class="btn btn-secondary" style="margin-top: 1rem; width: 100%; border-color: rgba(244, 63, 94, 0.2); color: var(--accent-rose);">
+      ⚠️ Reset Court to Defaults
+    </button>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Get court ID from URL parameter (default to Court 1)
+    const urlParams = new URLSearchParams(window.location.search);
+    let courtId = parseInt(urlParams.get('court')) || 1;
+    if (courtId < 1 || courtId > 3) courtId = 1;
+
+    // Highlight active selector pill
+    document.getElementById(`pill-${courtId}`).classList.add('active');
+
+    // Dynamically re-route timer ID for app.js sync logic
+    const timerDisplay = document.getElementById('timer-display-placeholder');
+    timerDisplay.id = `timer-court-${courtId}`;
+
+    // Elements
+    const toggleTimerBtn = document.getElementById('btn-toggle-timer');
+    const resetTimerBtn = document.getElementById('btn-reset-timer');
+    
+    const inputTeamA = document.getElementById('input-teamA');
+    const inputTeamB = document.getElementById('input-teamB');
+    const scoreADisplay = document.getElementById('scoreA-display');
+    const scoreBDisplay = document.getElementById('scoreB-display');
+    
+    const scoreAUpBtn = document.getElementById('btn-scoreA-up');
+    const scoreADownBtn = document.getElementById('btn-scoreA-down');
+    const scoreBUpBtn = document.getElementById('btn-scoreB-up');
+    const scoreBDownBtn = document.getElementById('btn-scoreB-down');
+
+    const selectPeriod = document.getElementById('select-period');
+    const selectStatus = document.getElementById('select-status');
+    const periodDisplay = document.getElementById('period-display');
+
+    const hornBtn = document.getElementById('btn-horn');
+    const resetCourtBtn = document.getElementById('btn-reset-court');
+    
+    // Scheduler Elements
+    const selectScheduled = document.getElementById('select-scheduled-match');
+    const loadScheduledBtn = document.getElementById('btn-load-scheduled');
+    const activeBanner = document.getElementById('active-match-status-banner');
+    const activeMatchName = document.getElementById('lbl-active-match-name');
+    const submitFinalBtn = document.getElementById('btn-submit-final');
+
+    let currentCourtData = null;
+
+    // Listen to WS State Updates (courts + matches)
+    onCourtState((courts, matches) => {
+      const court = courts[courtId];
+      if (!court) return;
+      currentCourtData = court;
+
+      // Update timer button state
+      if (court.timerRunning) {
+        toggleTimerBtn.textContent = "⏸ Pause";
+        toggleTimerBtn.className = "btn btn-danger";
+      } else {
+        toggleTimerBtn.textContent = "▶ Start";
+        toggleTimerBtn.className = "btn btn-success";
+      }
+
+      // Update scores
+      scoreADisplay.textContent = court.scoreA;
+      scoreBDisplay.textContent = court.scoreB;
+
+      // Update team names input (only if user is not currently editing it to prevent cursor jumps)
+      if (document.activeElement !== inputTeamA) {
+        inputTeamA.value = court.teamA;
+      }
+      if (document.activeElement !== inputTeamB) {
+        inputTeamB.value = court.teamB;
+      }
+
+      // Update Select dropdowns
+      selectPeriod.value = court.period;
+      selectStatus.value = court.status;
+      periodDisplay.textContent = court.period;
+
+      // --- Scheduler UI updates ---
+      if (court.activeMatchId) {
+        const activeMatchObj = matches.find(m => m.id === court.activeMatchId);
+        if (activeMatchObj) {
+          activeMatchName.textContent = `${activeMatchObj.time} - ${activeMatchObj.teamA} vs ${activeMatchObj.teamB}`;
+          activeBanner.style.display = "block";
+          submitFinalBtn.style.display = "block";
+        } else {
+          activeBanner.style.display = "none";
+          submitFinalBtn.style.display = "none";
+        }
+      } else {
+        activeBanner.style.display = "none";
+        submitFinalBtn.style.display = "none";
+      }
+
+      // Populate scheduled match selector (only if the user is not actively picking)
+      if (document.activeElement !== selectScheduled) {
+        const currentSelectedVal = selectScheduled.value;
+        selectScheduled.innerHTML = '<option value="">-- No Match Selected (Manual Mode) --</option>';
+        
+        // Filter matches that are scheduled for this court OR are unassigned/scheduled
+        const relevantMatches = matches.filter(m => 
+          m.status !== 'completed' && 
+          (m.courtId === courtId || m.status === 'scheduled')
+        );
+
+        // Sort relevant matches by scheduled time
+        relevantMatches.sort((a, b) => a.time.localeCompare(b.time));
+
+        relevantMatches.forEach(m => {
+          const option = document.createElement('option');
+          option.value = m.id;
+          option.textContent = `[${m.time}] ${m.teamA} vs ${m.teamB} (${m.status === 'live' ? 'ACTIVE' : 'Scheduled'})`;
+          selectScheduled.appendChild(option);
+        });
+
+        // Restore selected value if it still exists
+        if ([...selectScheduled.options].some(o => o.value === currentSelectedVal)) {
+          selectScheduled.value = currentSelectedVal;
+        }
+      }
+    });
+
+    // Score handlers
+    scoreAUpBtn.addEventListener('click', () => sendAction({ action: 'update_score', courtId, team: 'A', value: 1 }));
+    scoreADownBtn.addEventListener('click', () => sendAction({ action: 'update_score', courtId, team: 'A', value: -1 }));
+    scoreBUpBtn.addEventListener('click', () => sendAction({ action: 'update_score', courtId, team: 'B', value: 1 }));
+    scoreBDownBtn.addEventListener('click', () => sendAction({ action: 'update_score', courtId, team: 'B', value: -1 }));
+
+    // Timer toggler
+    toggleTimerBtn.addEventListener('click', () => {
+      if (!currentCourtData) return;
+      initAudio();
+      sendAction({ action: 'set_timer', courtId, running: !currentCourtData.timerRunning });
+    });
+
+    // Timer reset
+    resetTimerBtn.addEventListener('click', () => {
+      const confirmed = confirm("Are you sure you want to reset the clock to 20:00?");
+      if (confirmed) {
+        sendAction({ action: 'reset_timer', courtId, duration: 1200 });
+      }
+    });
+
+    // Update metadata (names, status, periods)
+    function updateMetadata() {
+      sendAction({
+        action: 'update_meta',
+        courtId,
+        teamA: inputTeamA.value.trim(),
+        teamB: inputTeamB.value.trim(),
+        period: selectPeriod.value,
+        status: selectStatus.value
+      });
+    }
+
+    inputTeamA.addEventListener('change', updateMetadata);
+    inputTeamB.addEventListener('change', updateMetadata);
+    selectPeriod.addEventListener('change', updateMetadata);
+    selectStatus.addEventListener('change', updateMetadata);
+
+    // Horn Trigger
+    hornBtn.addEventListener('click', () => {
+      initAudio();
+      sendAction({ action: 'trigger_horn', courtId });
+    });
+
+    // Load scheduled match handler
+    loadScheduledBtn.addEventListener('click', () => {
+      const matchId = selectScheduled.value;
+      if (!matchId) {
+        alert("Please select a scheduled match from the dropdown first.");
+        return;
+      }
+      const confirmed = confirm("Loading this match will reset the score to 0-0 and reset the court's timer. Proceed?");
+      if (confirmed) {
+        sendAction({
+          action: 'load_match_to_court',
+          courtId: courtId,
+          matchId: matchId
+        });
+      }
+    });
+
+    // Submit Final Score handler
+    submitFinalBtn.addEventListener('click', () => {
+      const confirmed = confirm("Are you sure you want to end this match and submit the final scores? This will save the result to the history and reset this court.");
+      if (confirmed) {
+        sendAction({
+          action: 'complete_match',
+          courtId: courtId
+        });
+      }
+    });
+
+    // Reset court to defaults
+    resetCourtBtn.addEventListener('click', () => {
+      const confirmed = confirm(`Are you sure you want to reset ALL data for Court ${courtId} to defaults? This clears teams, timers, and scores!`);
+      if (confirmed) {
+        sendAction({ action: 'reset_court', courtId });
+      }
+    });
+
+    // Start Socket connection
+    connectWebSocket();
+  </script>
+</body>
+</html>

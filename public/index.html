@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indoor Hockey Scoreboard Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏑 Indoor Hockey Hub</h1>
+    <div id="connection-status" class="conn-status">CONNECTING...</div>
+  </header>
+
+  <main class="portal-container">
+    <h1 class="portal-title">Court Scoreboard Portal</h1>
+    <p class="portal-subtitle">Access the TV dashboard, remote controllers, or admin options.</p>
+
+    <div class="portal-grid">
+      <!-- TV Scoreboard Card -->
+      <div class="portal-card glass-panel">
+        <h2>📺 Scoreboard TV</h2>
+        <p>Display full-screen live scores for all 3 courts side-by-side. Connect a Laptop or Smart TV to this view.</p>
+        <button class="btn-portal" onclick="window.location.href='tv.html'">Open TV Display</button>
+      </div>
+
+      <!-- Scorekeeper Controller Card -->
+      <div class="portal-card glass-panel">
+        <h2>📱 Court Remotes</h2>
+        <p>Open the remote scorekeeper interface on a phone or tablet. Choose a court to control below:</p>
+        <div style="display: flex; gap: 0.5rem; width: 100%; margin-top: 0.5rem;">
+          <a class="btn-portal court-pill" style="text-align:center;" href="controller.html?court=1">Court 1</a>
+          <a class="btn-portal court-pill" style="text-align:center;" href="controller.html?court=2">Court 2</a>
+          <a class="btn-portal court-pill" style="text-align:center;" href="controller.html?court=3">Court 3</a>
+        </div>
+      </div>
+
+      <!-- Master Control Panel -->
+      <div class="portal-card glass-panel">
+        <h2>⚙️ Admin Control</h2>
+        <p>Manage matches across all courts, adjust match configurations, reset state, and test the digital horn sound.</p>
+        <button class="btn-portal" onclick="window.location.href='admin.html'">Open Admin Panel</button>
+      </div>
+
+      <!-- Public Spectator Card -->
+      <div class="portal-card glass-panel">
+        <h2>👥 Spectator Portal</h2>
+        <p>A customer-facing dashboard showing live scores, daily match schedules, and completed match results.</p>
+        <button class="btn-portal" onclick="window.location.href='spectator.html'">Open Spectator View</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Indoor Hockey Scoring System &copy; 2026. Made with ❤️ for your court operations.
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    connectWebSocket();
+  </script>
+</body>
+</html>

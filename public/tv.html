@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Scoreboard - Indoor Hockey</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1rem 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- User interaction overlay to satisfy browser autoplay policies -->
+  <div id="audio-start-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.98); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:1000; text-align:center; padding: 2rem;">
+    <h1 style="font-size:3.5rem; margin-bottom:1rem; font-weight:800; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🏑 3-Court Scoreboard TV</h1>
+    <p style="color:var(--text-muted); margin-bottom:2.5rem; font-size:1.25rem; max-width:600px;">Click below to load the live scoreboard. This will enable real-time buzzer horn sound effects on this device.</p>
+    <button class="btn btn-primary" id="btn-start-tv" style="font-size:1.5rem; padding: 1.25rem 3rem; border-radius: 50px; box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);">
+      🚀 Launch Scoreboard
+    </button>
+  </div>
+
+  <header>
+    <h1>🏑 Court Scoreboard Dashboard</h1>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a href="index.html" class="btn btn-secondary btn-mini">← Hub</a>
+      <div id="connection-status" class="conn-status">CONNECTING...</div>
+    </div>
+  </header>
+
+  <!-- TV Grid containing columns for Court 1, 2 and 3 -->
+  <main class="tv-grid">
+    <!-- Court 1 -->
+    <div id="court-card-1" class="court-tv-card glass-panel">
+      <div class="court-tv-header">
+        <span class="court-tv-title">Court 1</span>
+        <span id="period-court-1" class="court-tv-period">-</span>
+        <span id="status-court-1" class="court-tv-status status-warmup">WARMUP</span>
+      </div>
+
+      <div class="court-tv-timer-container">
+        <div id="timer-court-1" class="court-tv-timer timer-stopped">00:00</div>
+      </div>
+
+      <div class="court-tv-scoreboard">
+        <!-- Home Team -->
+        <div class="team-display home">
+          <div id="teamA-name-1" class="team-name">HOME</div>
+          <div id="scoreA-val-1" class="team-score">0</div>
+        </div>
+
+        <div class="score-divider">:</div>
+
+        <!-- Away Team -->
+        <div class="team-display away">
+          <div id="scoreB-val-1" class="team-score">0</div>
+          <div id="teamB-name-1" class="team-name">AWAY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Court 2 -->
+    <div id="court-card-2" class="court-tv-card glass-panel">
+      <div class="court-tv-header">
+        <span class="court-tv-title">Court 2</span>
+        <span id="period-court-2" class="court-tv-period">-</span>
+        <span id="status-court-2" class="court-tv-status status-warmup">WARMUP</span>
+      </div>
+
+      <div class="court-tv-timer-container">
+        <div id="timer-court-2" class="court-tv-timer timer-stopped">00:00</div>
+      </div>
+
+      <div class="court-tv-scoreboard">
+        <!-- Home Team -->
+        <div class="team-display home">
+          <div id="teamA-name-2" class="team-name">HOME</div>
+          <div id="scoreA-val-2" class="team-score">0</div>
+        </div>
+
+        <div class="score-divider">:</div>
+
+        <!-- Away Team -->
+        <div class="team-display away">
+          <div id="scoreB-val-2" class="team-score">0</div>
+          <div id="teamB-name-2" class="team-name">AWAY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Court 3 -->
+    <div id="court-card-3" class="court-tv-card glass-panel">
+      <div class="court-tv-header">
+        <span class="court-tv-title">Court 3</span>
+        <span id="period-court-3" class="court-tv-period">-</span>
+        <span id="status-court-3" class="court-tv-status status-warmup">WARMUP</span>
+      </div>
+
+      <div class="court-tv-timer-container">
+        <div id="timer-court-3" class="court-tv-timer timer-stopped">00:00</div>
+      </div>
+
+      <div class="court-tv-scoreboard">
+        <!-- Home Team -->
+        <div class="team-display home">
+          <div id="teamA-name-3" class="team-name">HOME</div>
+          <div id="scoreA-val-3" class="team-score">0</div>
+        </div>
+
+        <div class="score-divider">:</div>
+
+        <!-- Away Team -->
+        <div class="team-display away">
+          <div id="scoreB-val-3" class="team-score">0</div>
+          <div id="teamB-name-3" class="team-name">AWAY</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Audio Start button handler
+    document.getElementById('btn-start-tv').addEventListener('click', () => {
+      initAudio();
+      document.getElementById('audio-start-overlay').style.display = 'none';
+    });
+
+    // Score comparison variables to trigger flashes
+    const previousScores = {
+      1: { scoreA: 0, scoreB: 0 },
+      2: { scoreA: 0, scoreB: 0 },
+      3: { scoreA: 0, scoreB: 0 }
+    };
+
+    // WebSocket state update handler
+    onCourtState((courts) => {
+      for (const id in courts) {
+        const court = courts[id];
+        
+        // Elements
+        const cardEl = document.getElementById(`court-card-${id}`);
+        const teamANameEl = document.getElementById(`teamA-name-${id}`);
+        const teamBNameEl = document.getElementById(`teamB-name-${id}`);
+        const scoreAEl = document.getElementById(`scoreA-val-${id}`);
+        const scoreBEl = document.getElementById(`scoreB-val-${id}`);
+        const periodEl = document.getElementById(`period-court-${id}`);
+        const statusEl = document.getElementById(`status-court-${id}`);
+
+        if (!cardEl) continue;
+
+        // Update Names
+        teamANameEl.textContent = court.teamA;
+        teamBNameEl.textContent = court.teamB;
+
+        // Check for score increase to trigger flash animation
+        const prev = previousScores[id];
+        if (prev) {
+          if (court.scoreA > prev.scoreA) {
+            scoreAEl.classList.add('score-flash');
+            setTimeout(() => scoreAEl.classList.remove('score-flash'), 800);
+          }
+          if (court.scoreB > prev.scoreB) {
+            scoreBEl.classList.add('score-flash');
+            setTimeout(() => scoreBEl.classList.remove('score-flash'), 800);
+          }
+          prev.scoreA = court.scoreA;
+          prev.scoreB = court.scoreB;
+        }
+
+        // Update Scores text
+        scoreAEl.textContent = court.scoreA;
+        scoreBEl.textContent = court.scoreB;
+
+        // Update Period
+        periodEl.textContent = court.period;
+
+        // Update Status indicator
+        statusEl.textContent = court.status;
+        statusEl.className = `court-tv-status status-${court.status.toLowerCase()}`;
+      }
+    });
+
+    // Horn trigger handler
+    onHornTriggered((courtId, isAuto) => {
+      const cardEl = document.getElementById(`court-card-${courtId}`);
+      if (cardEl) {
+        cardEl.classList.add('buzzer-active');
+        setTimeout(() => {
+          cardEl.classList.remove('buzzer-active');
+        }, 1600);
+      }
+    });
+
+    // Start Socket connection
+    connectWebSocket();
+  </script>
+</body>
+</html>

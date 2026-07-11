@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control - Indoor Hockey</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏑 Master Admin Panel</h1>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a href="index.html" class="btn btn-secondary btn-mini">← Hub</a>
+      <div id="connection-status" class="conn-status">CONNECTING...</div>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h2 style="font-size: 1.8rem; font-weight: 800; color: white;">Global Operations</h2>
+        <p style="color: var(--text-muted);">Manage and monitor all 3 courts from this console.</p>
+      </div>
+      <button id="btn-reset-all" class="btn btn-danger" style="background: rgba(244, 63, 94, 0.15); border: 1px solid var(--accent-rose); color: var(--accent-rose);">
+        ⚠️ RESET ALL COURTS
+      </button>
+    </div>
+
+    <!-- Admin Courts Overview Grid -->
+    <div class="admin-grid">
+      <!-- Court 1 -->
+      <div class="admin-court-card glass-panel">
+        <h3 class="admin-court-title">Court 1 Controls</h3>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <span style="font-weight: 600;" id="admin-match-1">Loading...</span>
+          <span id="admin-timer-status-1" class="court-tv-period" style="font-size: 0.8rem;">Stopped</span>
+        </div>
+
+        <div id="timer-court-1" style="font-size: 2.2rem; font-family: 'Share Tech Mono', monospace; color: var(--accent-amber); margin: 0.5rem 0; text-align: center;">
+          00:00
+        </div>
+
+        <div class="admin-quick-timers">
+          <label style="display: block; width: 100%; margin-bottom: 0.2rem;">Set Timer:</label>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(1, 1200)">20 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(1, 900)">15 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(1, 300)">5 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(1, 60)">1 Min</button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn btn-primary btn-mini" style="flex:1;" onclick="toggleTimer(1)">Start / Pause</button>
+          <button class="btn btn-danger btn-mini" style="flex:1;" onclick="triggerHorn(1)">🚨 Buzzer</button>
+        </div>
+      </div>
+
+      <!-- Court 2 -->
+      <div class="admin-court-card glass-panel">
+        <h3 class="admin-court-title">Court 2 Controls</h3>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <span style="font-weight: 600;" id="admin-match-2">Loading...</span>
+          <span id="admin-timer-status-2" class="court-tv-period" style="font-size: 0.8rem;">Stopped</span>
+        </div>
+
+        <div id="timer-court-2" style="font-size: 2.2rem; font-family: 'Share Tech Mono', monospace; color: var(--accent-amber); margin: 0.5rem 0; text-align: center;">
+          00:00
+        </div>
+
+        <div class="admin-quick-timers">
+          <label style="display: block; width: 100%; margin-bottom: 0.2rem;">Set Timer:</label>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(2, 1200)">20 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(2, 900)">15 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(2, 300)">5 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(2, 60)">1 Min</button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn btn-primary btn-mini" style="flex:1;" onclick="toggleTimer(2)">Start / Pause</button>
+          <button class="btn btn-danger btn-mini" style="flex:1;" onclick="triggerHorn(2)">🚨 Buzzer</button>
+        </div>
+      </div>
+
+      <!-- Court 3 -->
+      <div class="admin-court-card glass-panel">
+        <h3 class="admin-court-title">Court 3 Controls</h3>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <span style="font-weight: 600;" id="admin-match-3">Loading...</span>
+          <span id="admin-timer-status-3" class="court-tv-period" style="font-size: 0.8rem;">Stopped</span>
+        </div>
+
+        <div id="timer-court-3" style="font-size: 2.2rem; font-family: 'Share Tech Mono', monospace; color: var(--accent-amber); margin: 0.5rem 0; text-align: center;">
+          00:00
+        </div>
+
+        <div class="admin-quick-timers">
+          <label style="display: block; width: 100%; margin-bottom: 0.2rem;">Set Timer:</label>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(3, 1200)">20 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(3, 900)">15 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(3, 300)">5 Min</button>
+          <button class="btn btn-secondary btn-mini" onclick="setDuration(3, 60)">1 Min</button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn btn-primary btn-mini" style="flex:1;" onclick="toggleTimer(3)">Start / Pause</button>
+          <button class="btn btn-danger btn-mini" style="flex:1;" onclick="triggerHorn(3)">🚨 Buzzer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match Scheduler Section -->
+    <div class="admin-schedule-section">
+      <h2 style="font-size: 1.8rem; font-weight: 800; color: white; margin-bottom: 1rem;">Daily Match Scheduler</h2>
+      
+      <!-- Schedule Add Match Form -->
+      <div class="schedule-form glass-panel">
+        <div class="form-group">
+          <label for="sched-time">Match Time</label>
+          <input type="text" id="sched-time" placeholder="e.g. 18:00" value="18:00">
+        </div>
+        <div class="form-group">
+          <label for="sched-court">Court</label>
+          <select id="sched-court">
+            <option value="1">Court 1</option>
+            <option value="2">Court 2</option>
+            <option value="3">Court 3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="sched-teamA">Home Team</label>
+          <input type="text" id="sched-teamA" placeholder="Team A Name">
+        </div>
+        <div class="form-group">
+          <label for="sched-teamB">Away Team</label>
+          <input type="text" id="sched-teamB" placeholder="Team B Name">
+        </div>
+        <button id="btn-add-match" class="btn btn-success" style="padding: 0.75rem; font-size: 0.95rem; width: 100%;">
+          ➕ Add Match
+        </button>
+      </div>
+
+      <!-- Scheduled Matches Table -->
+      <div class="glass-panel" style="overflow-x: auto; margin-bottom: 2rem;">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Court</th>
+              <th>Matchup</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-schedule-tbody">
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted);">No matches scheduled. Use the form above to add games.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Administrative tools -->
+    <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 1rem; color: white;">Global Diagnostics & Audio Test</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem;">
+        Use the button below to test the stadium horn on this device. Ensure your speakers are turned on and the volume is up.
+      </p>
+      <button id="btn-test-horn" class="btn btn-primary">
+        📢 Play Test Horn on This Device
+      </button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    let localCourtsData = {};
+
+    // Play test horn locally
+    document.getElementById('btn-test-horn').addEventListener('click', () => {
+      initAudio();
+      playHorn();
+    });
+
+    // Reset All Courts action
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      const confirmed = confirm("Are you sure you want to reset ALL courts and clear the schedule? This deletes all scores, timers, matchups, and history!");
+      if (confirmed) {
+        sendAction({ action: 'reset_all' });
+      }
+    });
+
+    // Toggle Timer Start/Pause
+    function toggleTimer(courtId) {
+      initAudio();
+      const court = localCourtsData[courtId];
+      if (court) {
+        sendAction({
+          action: 'set_timer',
+          courtId: courtId,
+          running: !court.timerRunning
+        });
+      }
+    }
+
+    // Set custom timer duration
+    function setDuration(courtId, seconds) {
+      sendAction({
+        action: 'reset_timer',
+        courtId: courtId,
+        duration: seconds
+      });
+    }
+
+    // Trigger Buzzer Horn
+    function triggerHorn(courtId) {
+      initAudio();
+      sendAction({
+        action: 'trigger_horn',
+        courtId: courtId
+      });
+    }
+
+    // Load Scheduled Match to Court
+    function deployMatch(courtId, matchId) {
+      const confirmed = confirm(`Are you sure you want to load this match onto Court ${courtId}? This will reset Court ${courtId}'s active scores to 0-0!`);
+      if (confirmed) {
+        sendAction({
+          action: 'load_match_to_court',
+          courtId: courtId,
+          matchId: matchId
+        });
+      }
+    }
+
+    // Delete Match
+    function deleteMatch(matchId) {
+      const confirmed = confirm("Are you sure you want to delete this match from the schedule?");
+      if (confirmed) {
+        sendAction({
+          action: 'delete_match',
+          matchId: matchId
+        });
+      }
+    }
+
+    // Complete Match
+    function completeMatch(matchId) {
+      const confirmed = confirm("Are you sure you want to submit final scores and complete this match?");
+      if (confirmed) {
+        sendAction({
+          action: 'complete_match',
+          matchId: matchId
+        });
+      }
+    }
+
+    // Add match to schedule handler
+    document.getElementById('btn-add-match').addEventListener('click', () => {
+      const time = document.getElementById('sched-time').value.trim();
+      const courtId = document.getElementById('sched-court').value;
+      const teamA = document.getElementById('sched-teamA').value.trim();
+      const teamB = document.getElementById('sched-teamB').value.trim();
+
+      if (!time || !teamA || !teamB) {
+        alert("Please fill in the Time, Home Team, and Away Team fields.");
+        return;
+      }
+
+      sendAction({
+        action: 'add_match',
+        time: time,
+        courtId: courtId,
+        teamA: teamA,
+        teamB: teamB
+      });
+
+      // Clear input fields (keep time)
+      document.getElementById('sched-teamA').value = '';
+      document.getElementById('sched-teamB').value = '';
+    });
+
+    // WS states listener
+    onCourtState((courts, matches) => {
+      localCourtsData = courts;
+      
+      // 1. Update Court overview cards
+      for (const id in courts) {
+        const court = courts[id];
+        
+        // Matchup text
+        const matchupEl = document.getElementById(`admin-match-${id}`);
+        if (matchupEl) {
+          if (court.activeMatchId) {
+            matchupEl.textContent = `${court.teamA} (${court.scoreA}) vs (${court.scoreB}) ${court.teamB}`;
+          } else {
+            matchupEl.textContent = "(No Active Match)";
+          }
+        }
+
+        // Status text
+        const statusEl = document.getElementById(`admin-timer-status-${id}`);
+        if (statusEl) {
+          statusEl.textContent = court.timerRunning ? "RUNNING" : "PAUSED";
+          statusEl.style.background = court.timerRunning ? "rgba(16, 185, 129, 0.15)" : "rgba(244, 63, 94, 0.15)";
+          statusEl.style.color = court.timerRunning ? "var(--accent-emerald)" : "var(--accent-rose)";
+        }
+      }
+
+      // 2. Render schedule table
+      const scheduleTbody = document.getElementById('admin-schedule-tbody');
+      if (matches.length === 0) {
+        scheduleTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No matches scheduled. Use the form above to add games.</td></tr>`;
+      } else {
+        // Sort matches by time
+        const sortedMatches = [...matches].sort((a, b) => a.time.localeCompare(b.time));
+
+        scheduleTbody.innerHTML = sortedMatches.map(m => {
+          let badgeClass = 'status-badge scheduled';
+          let statusText = 'Scheduled';
+          let actionButtons = '';
+
+          if (m.status === 'live') {
+            badgeClass = 'status-badge live';
+            statusText = `LIVE (Court ${m.courtId})`;
+            actionButtons = `
+              <button class="btn btn-success btn-mini" onclick="completeMatch('${m.id}')">🏁 Complete</button>
+            `;
+          } else if (m.status === 'completed') {
+            badgeClass = 'status-badge completed';
+            statusText = `Final: ${m.scoreA} - ${m.scoreB}`;
+            actionButtons = `
+              <button class="btn btn-danger btn-mini" onclick="deleteMatch('${m.id}')">Delete Record</button>
+            `;
+          } else {
+            actionButtons = `
+              <button class="btn btn-primary btn-mini" onclick="deployMatch(${m.courtId}, '${m.id}')">🚀 Deploy</button>
+              <button class="btn btn-secondary btn-mini" onclick="deleteMatch('${m.id}')">Delete</button>
+            `;
+          }
+
+          return `
+            <tr>
+              <td style="font-weight: bold; color: var(--accent-amber);">${m.time}</td>
+              <td>Court ${m.courtId}</td>
+              <td style="font-weight: 600;">${m.teamA} vs ${m.teamB}</td>
+              <td><span class="${badgeClass}">${statusText}</span></td>
+              <td>
+                <div style="display: flex; gap: 0.25rem;">
+                  ${actionButtons}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    });
+
+    // Start Socket connection
+    connectWebSocket();
+  </script>
+</body>
+</html>
