@@ -692,15 +692,27 @@ input:focus, select:focus {
 }
 
 .schedule-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.25rem;
-  align-items: flex-end;
   background: rgba(0,0,0,0.15);
   padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--glass-border);
   margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.schedule-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .schedule-form-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Footer style */

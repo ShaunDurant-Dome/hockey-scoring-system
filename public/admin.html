@@ -136,35 +136,42 @@
       
       <!-- Schedule Add Match Form -->
       <div class="schedule-form glass-panel">
-        <div class="form-group">
-          <label for="sched-date">Match Date</label>
-          <input type="date" id="sched-date">
+        <!-- Row 1: Metadata -->
+        <div class="schedule-form-row">
+          <div class="form-group">
+            <label for="sched-date">Match Date</label>
+            <input type="date" id="sched-date">
+          </div>
+          <div class="form-group">
+            <label for="sched-time">Match Time</label>
+            <input type="text" id="sched-time" placeholder="e.g. 18:00" value="18:00">
+          </div>
+          <div class="form-group">
+            <label for="sched-court">Court</label>
+            <select id="sched-court">
+              <option value="1">Court 1</option>
+              <option value="2">Court 2</option>
+              <option value="3">Court 3</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="sched-time">Match Time</label>
-          <input type="text" id="sched-time" placeholder="e.g. 18:00" value="18:00">
-        </div>
-        <div class="form-group">
-          <label for="sched-court">Court</label>
-          <select id="sched-court">
-            <option value="1">Court 1</option>
-            <option value="2">Court 2</option>
-            <option value="3">Court 3</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="sched-teamA">Home Team</label>
-          <input type="text" id="sched-teamA" placeholder="Team A Name">
-        </div>
-        <div class="form-group">
-          <label for="sched-teamB">Away Team</label>
-          <input type="text" id="sched-teamB" placeholder="Team B Name">
-        </div>
-        <div class="form-group">
-          <label style="visibility: hidden; display: block; margin-bottom: 0.2rem;">Add Match</label>
-          <button id="btn-add-match" class="btn btn-success" style="padding: 0.75rem; font-size: 0.95rem; width: 100%;">
-            ➕ Add Match
-          </button>
+
+        <!-- Row 2: Matchup details & action -->
+        <div class="schedule-form-row">
+          <div class="form-group">
+            <label for="sched-teamA">Home Team</label>
+            <input type="text" id="sched-teamA" placeholder="Team A Name">
+          </div>
+          <div class="form-group">
+            <label for="sched-teamB">Away Team</label>
+            <input type="text" id="sched-teamB" placeholder="Team B Name">
+          </div>
+          <div class="form-group">
+            <label style="visibility: hidden; display: block; margin-bottom: 0.2rem;">Add Match</label>
+            <button id="btn-add-match" class="btn btn-success" style="padding: 0.75rem; font-size: 0.95rem; width: 100%;">
+              ➕ Add Match
+            </button>
+          </div>
         </div>
       </div>
 
