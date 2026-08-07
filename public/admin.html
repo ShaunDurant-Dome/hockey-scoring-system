@@ -546,17 +546,24 @@
       });
       const uniqueTeams = [...allTeamsSet].sort();
       
-      rosterTeamSelect.innerHTML = '<option value="">-- Choose Team --</option>';
-      uniqueTeams.forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t;
-        opt.textContent = t;
-        rosterTeamSelect.appendChild(opt);
-      });
+      // Only rebuild options if the team list actually changed (prevents select menu layout collapse during ticks)
+      const currentTeamsList = uniqueTeams.join('|');
+      if (rosterTeamSelect.getAttribute('data-teams-hash') !== currentTeamsList) {
+        rosterTeamSelect.setAttribute('data-teams-hash', currentTeamsList);
+        rosterTeamSelect.innerHTML = '<option value="">-- Choose Team --</option>';
+        uniqueTeams.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          rosterTeamSelect.appendChild(opt);
+        });
+        if (uniqueTeams.includes(prevSelectedTeam)) {
+          rosterTeamSelect.value = prevSelectedTeam;
+        }
+      }
       
-      if (uniqueTeams.includes(prevSelectedTeam)) {
-        rosterTeamSelect.value = prevSelectedTeam;
-        renderRosterTable(prevSelectedTeam);
+      if (rosterTeamSelect.value) {
+        renderRosterTable(rosterTeamSelect.value);
       } else {
         document.getElementById('roster-table-container').style.display = 'none';
       }
@@ -572,16 +579,41 @@
       renderRosterTable(teamName);
     }
 
+    function getFictionalRoster(teamName) {
+      const firstNames = ["Liam", "Noah", "Oliver", "Elijah", "James", "William", "Benjamin", "Lucas", "Henry", "Alexander", "Mason", "Michael", "Ethan", "Daniel", "Jacob", "Jack", "Ryan", "Connor", "Tyler", "Dylan"];
+      const lastNames = ["Smith", "Jones", "Taylor", "Brown", "Williams", "Wilson", "Johnson", "Davies", "Patel", "Wright", "Thomas", "Martin", "Nkomo", "van der Merwe", "du Plessis", "Pretorius", "Botha", "Nel", "Smit", "Fischer"];
+      
+      let hash = 0;
+      for (let i = 0; i < teamName.length; i++) {
+        hash = teamName.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      
+      const roster = [];
+      const positions = ["Forward", "Forward", "Midfielder", "Defender", "Defender", "Goalkeeper", "Forward", "Midfielder", "Defender", "Forward"];
+      for (let i = 0; i < 10; i++) {
+        const fnIdx = Math.abs((hash + i * 17) % firstNames.length);
+        const lnIdx = Math.abs((hash + i * 31) % lastNames.length);
+        const number = Math.abs((hash + i * 13) % 99) + 1;
+        const goals = Math.abs((hash + i * 7) % 6);
+        roster.push({
+          number,
+          name: `${firstNames[fnIdx]} ${lastNames[lnIdx]}`,
+          position: positions[i],
+          goals: positions[i] === "Goalkeeper" ? 0 : goals
+        });
+      }
+      return roster.sort((a,b) => a.number - b.number);
+    }
+
     function renderRosterTable(teamName) {
       const container = document.getElementById('roster-table-container');
       const tbody = document.getElementById('roster-tbody');
       container.style.display = 'block';
 
-      const roster = localRostersData[teamName] || [];
-      if (roster.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No custom players configured yet. Add players using the form above.</td></tr>`;
-        return;
-      }
+      // Pull custom roster if exists, fallback to default mock roster so they can easily edit it!
+      const roster = (localRostersData[teamName] && localRostersData[teamName].length > 0)
+        ? localRostersData[teamName]
+        : getFictionalRoster(teamName);
 
       tbody.innerHTML = roster.map(p => `
         <tr>
