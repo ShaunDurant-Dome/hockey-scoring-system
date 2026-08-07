@@ -818,6 +818,59 @@ input:focus, select:focus {
   padding-bottom: 0.5rem;
 }
 
+/* Interactive Clickable Teams */
+.clickable-team {
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s ease;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+  display: inline-block;
+}
+
+.clickable-team:hover {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+}
+
+/* Modal Overlay and Adjustments */
+.modal-overlay {
+  transition: opacity 0.3s ease;
+}
+
+.modal-tab-content {
+  margin-top: 1rem;
+}
+
+/* Outcome badges inside modal */
+.outcome-badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: white;
+  display: inline-block;
+  text-align: center;
+  min-width: 32px;
+}
+
+.outcome-badge.win {
+  background: var(--accent-emerald);
+}
+
+.outcome-badge.loss {
+  background: var(--accent-rose);
+}
+
+.outcome-badge.tie {
+  background: #64748b;
+}
+
+.outcome-badge.scheduled {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+}
+
 /* Footer style */
 footer {
   padding: 1.5rem;
