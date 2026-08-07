@@ -53,124 +53,180 @@
   </header>
 
   <main class="spectator-container">
-    <!-- Live Courts Section -->
-    <section class="spectator-section">
-      <h2>Live Scores</h2>
-      <div class="spectator-live-grid">
-        <!-- Court 1 -->
-        <div class="spec-live-card glass-panel" id="spec-card-1">
-          <div class="spec-live-head">
-            <span style="font-weight:800; color:var(--accent-cyan);">COURT 1</span>
-            <span id="spec-period-1" class="court-tv-period">-</span>
-          </div>
-          <div class="spec-live-teams" id="spec-teams-1">
-            <div class="spec-live-row">
-              <span id="spec-teamA-1">Loading...</span>
-              <span id="spec-scoreA-1" class="spec-live-score">-</span>
+    <!-- Tab Navigation -->
+    <div class="stats-tabs">
+      <button class="stats-tab active" data-tab="schedule" onclick="showTab('schedule')">📅 Schedule & Scores</button>
+      <button class="stats-tab" data-tab="standings" onclick="showTab('standings')">📊 Standings</button>
+      <button class="stats-tab" data-tab="playoffs" onclick="showTab('playoffs')">🏆 Playoffs</button>
+    </div>
+
+    <!-- TAB 1: SCHEDULE & SCORES -->
+    <div id="tab-schedule" class="tab-panel active">
+      <!-- Live Courts Section -->
+      <section class="spectator-section">
+        <h2>Live Scores</h2>
+        <div class="spectator-live-grid">
+          <!-- Court 1 -->
+          <div class="spec-live-card glass-panel" id="spec-card-1">
+            <div class="spec-live-head">
+              <span style="font-weight:800; color:var(--accent-cyan);">COURT 1</span>
+              <span id="spec-period-1" class="court-tv-period">-</span>
             </div>
-            <div class="spec-live-row">
-              <span id="spec-teamB-1">Loading...</span>
-              <span id="spec-scoreB-1" class="spec-live-score" style="color:var(--accent-indigo);">-</span>
+            <div class="spec-live-teams" id="spec-teams-1">
+              <div class="spec-live-row">
+                <span id="spec-teamA-1">Loading...</span>
+                <span id="spec-scoreA-1" class="spec-live-score">-</span>
+              </div>
+              <div class="spec-live-row">
+                <span id="spec-teamB-1">Loading...</span>
+                <span id="spec-scoreB-1" class="spec-live-score" style="color:var(--accent-indigo);">-</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; border-top:1px solid var(--glass-border); padding-top:0.75rem;">
+              <span id="spec-meta-1" style="color:var(--text-muted); font-size:0.85rem; font-weight: 600;">-</span>
+              <span id="timer-court-1" style="font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent-amber);">00:00</span>
             </div>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; border-top:1px solid var(--glass-border); padding-top:0.75rem;">
-            <span style="color:var(--text-muted); font-size:0.9rem;">Timer:</span>
-            <span id="timer-court-1" style="font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent-amber);">00:00</span>
+
+          <!-- Court 2 -->
+          <div class="spec-live-card glass-panel" id="spec-card-2">
+            <div class="spec-live-head">
+              <span style="font-weight:800; color:var(--accent-cyan);">COURT 2</span>
+              <span id="spec-period-2" class="court-tv-period">-</span>
+            </div>
+            <div class="spec-live-teams" id="spec-teams-2">
+              <div class="spec-live-row">
+                <span id="spec-teamA-2">Loading...</span>
+                <span id="spec-scoreA-2" class="spec-live-score">-</span>
+              </div>
+              <div class="spec-live-row">
+                <span id="spec-teamB-2">Loading...</span>
+                <span id="spec-scoreB-2" class="spec-live-score" style="color:var(--accent-indigo);">-</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; border-top:1px solid var(--glass-border); padding-top:0.75rem;">
+              <span id="spec-meta-2" style="color:var(--text-muted); font-size:0.85rem; font-weight: 600;">-</span>
+              <span id="timer-court-2" style="font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent-amber);">00:00</span>
+            </div>
+          </div>
+
+          <!-- Court 3 -->
+          <div class="spec-live-card glass-panel" id="spec-card-3">
+            <div class="spec-live-head">
+              <span style="font-weight:800; color:var(--accent-cyan);">COURT 3</span>
+              <span id="spec-period-3" class="court-tv-period">-</span>
+            </div>
+            <div class="spec-live-teams" id="spec-teams-3">
+              <div class="spec-live-row">
+                <span id="spec-teamA-3">Loading...</span>
+                <span id="spec-scoreA-3" class="spec-live-score">-</span>
+              </div>
+              <div class="spec-live-row">
+                <span id="spec-teamB-3">Loading...</span>
+                <span id="spec-scoreB-3" class="spec-live-score" style="color:var(--accent-indigo);">-</span>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; border-top:1px solid var(--glass-border); padding-top:0.75rem;">
+              <span id="spec-meta-3" style="color:var(--text-muted); font-size:0.85rem; font-weight: 600;">-</span>
+              <span id="timer-court-3" style="font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent-amber);">00:00</span>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Court 2 -->
-        <div class="spec-live-card glass-panel" id="spec-card-2">
-          <div class="spec-live-head">
-            <span style="font-weight:800; color:var(--accent-cyan);">COURT 2</span>
-            <span id="spec-period-2" class="court-tv-period">-</span>
-          </div>
-          <div class="spec-live-teams" id="spec-teams-2">
-            <div class="spec-live-row">
-              <span id="spec-teamA-2">Loading...</span>
-              <span id="spec-scoreA-2" class="spec-live-score">-</span>
-            </div>
-            <div class="spec-live-row">
-              <span id="spec-teamB-2">Loading...</span>
-              <span id="spec-scoreB-2" class="spec-live-score" style="color:var(--accent-indigo);">-</span>
-            </div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; border-top:1px solid var(--glass-border); padding-top:0.75rem;">
-            <span style="color:var(--text-muted); font-size:0.9rem;">Timer:</span>
-            <span id="timer-court-2" style="font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent-amber);">00:00</span>
-          </div>
+      <!-- Dropdown Filters -->
+      <div class="filters-row glass-panel" style="padding:1rem; margin-bottom: 2rem;">
+        <div style="display:flex; flex-direction:column; gap:0.25rem;">
+          <label style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">FILTER BY DIVISION</label>
+          <select id="filter-division" onchange="applyFilters()">
+            <option value="all">-- All Divisions --</option>
+          </select>
         </div>
-
-        <!-- Court 3 -->
-        <div class="spec-live-card glass-panel" id="spec-card-3">
-          <div class="spec-live-head">
-            <span style="font-weight:800; color:var(--accent-cyan);">COURT 3</span>
-            <span id="spec-period-3" class="court-tv-period">-</span>
-          </div>
-          <div class="spec-live-teams" id="spec-teams-3">
-            <div class="spec-live-row">
-              <span id="spec-teamA-3">Loading...</span>
-              <span id="spec-scoreA-3" class="spec-live-score">-</span>
-            </div>
-            <div class="spec-live-row">
-              <span id="spec-teamB-3">Loading...</span>
-              <span id="spec-scoreB-3" class="spec-live-score" style="color:var(--accent-indigo);">-</span>
-            </div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem; border-top:1px solid var(--glass-border); padding-top:0.75rem;">
-            <span style="color:var(--text-muted); font-size:0.9rem;">Timer:</span>
-            <span id="timer-court-3" style="font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent-amber);">00:00</span>
-          </div>
+        <div style="display:flex; flex-direction:column; gap:0.25rem;">
+          <label style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">FILTER BY DATE</label>
+          <select id="filter-date" onchange="applyFilters()">
+            <option value="all">-- All Dates --</option>
+          </select>
         </div>
       </div>
-    </section>
 
-    <!-- Daily Fixtures (Upcoming) -->
-    <section class="spectator-section">
-      <h2>Daily Schedule</h2>
-      <div class="glass-panel" style="overflow-x: auto;">
-        <table class="schedule-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Time</th>
-              <th>Court</th>
-              <th>Matchup</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="schedule-tbody">
-            <tr>
-              <td colspan="4" style="text-align: center; color: var(--text-muted);">No games scheduled for today.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <!-- Schedule Tables -->
+      <section class="spectator-section">
+        <h2>Daily Schedule</h2>
+        <div class="glass-panel" style="overflow-x: auto;">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Game #</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Court</th>
+                <th>Division</th>
+                <th>Matchup</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted);">No games scheduled.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <!-- Past Results -->
-    <section class="spectator-section">
-      <h2>Completed Results</h2>
-      <div class="glass-panel" style="overflow-x: auto;">
-        <table class="schedule-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Time</th>
-              <th>Court</th>
-              <th>Matchup</th>
-              <th>Final Score</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="results-tbody">
-            <tr>
-              <td colspan="5" style="text-align: center; color: var(--text-muted);">No results recorded yet.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <section class="spectator-section">
+        <h2>Completed Results</h2>
+        <div class="glass-panel" style="overflow-x: auto;">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Game #</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Court</th>
+                <th>Division</th>
+                <th>Matchup</th>
+                <th>Final Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr>
+                <td colspan="8" style="text-align: center; color: var(--text-muted);">No results recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: STANDINGS -->
+    <div id="tab-standings" class="tab-panel">
+      <section class="spectator-section">
+        <h2>Division Standings</h2>
+        <p style="color:var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+          Formula: Regulation Win = 3 pts | Overtime/Shootout Win (OTW) = 2 pts | Overtime/Shootout Loss (OTL) = 1 pt | Tie = 1 pt | Loss = 0 pts.
+        </p>
+        <div id="standings-container">
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem;" class="glass-panel">
+            Standings will appear once matches are completed.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: PLAYOFFS -->
+    <div id="tab-playoffs" class="tab-panel">
+      <section class="spectator-section">
+        <h2>Playoffs Brackets & Final Matches</h2>
+        <div id="playoffs-container">
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem;" class="glass-panel">
+            Playoffs matches will appear when scheduled by admin.
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -179,7 +235,29 @@
 
   <script src="app.js"></script>
   <script>
+    let allMatches = [];
+    let allCourts = {};
+
+    function showTab(tabName) {
+      document.querySelectorAll('.stats-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+      });
+    }
+
+    function applyFilters() {
+      const divFilter = document.getElementById('filter-division').value;
+      const dateFilter = document.getElementById('filter-date').value;
+
+      renderTables(divFilter, dateFilter);
+    }
+
     onCourtState((courts, matches) => {
+      allMatches = matches;
+      allCourts = courts;
+
       // 1. Update live court cards
       for (const id in courts) {
         const court = courts[id];
@@ -189,6 +267,7 @@
         const scoreBEl = document.getElementById(`spec-scoreB-${id}`);
         const periodEl = document.getElementById(`spec-period-${id}`);
         const cardEl = document.getElementById(`spec-card-${id}`);
+        const metaEl = document.getElementById(`spec-meta-${id}`);
 
         if (court.activeMatchId) {
           teamAEl.textContent = court.teamA;
@@ -196,6 +275,7 @@
           scoreAEl.textContent = court.scoreA;
           scoreBEl.textContent = court.scoreB;
           periodEl.textContent = court.period;
+          metaEl.textContent = `${court.division || 'Pro'} • #${court.gameNumber || 'N/A'}`;
           cardEl.style.opacity = "1";
         } else {
           teamAEl.textContent = "(Warmup / Empty)";
@@ -203,17 +283,65 @@
           scoreAEl.textContent = "-";
           scoreBEl.textContent = "-";
           periodEl.textContent = "Offline";
+          metaEl.textContent = "Warmup / Open Court";
           cardEl.style.opacity = "0.6";
         }
       }
 
-      // 2. Build schedule and results tables
+      // 2. Populate filters dynamically
+      const divisionSelect = document.getElementById('filter-division');
+      const dateSelect = document.getElementById('filter-date');
+
+      const prevDivVal = divisionSelect.value || 'all';
+      const prevDateVal = dateSelect.value || 'all';
+
+      // Find unique divisions & dates
+      const divisions = [...new Set(matches.map(m => m.division).filter(Boolean))].sort();
+      const dates = [...new Set(matches.map(m => m.date).filter(Boolean))].sort();
+
+      // Reset
+      divisionSelect.innerHTML = '<option value="all">-- All Divisions --</option>';
+      dateSelect.innerHTML = '<option value="all">-- All Dates --</option>';
+
+      divisions.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        divisionSelect.appendChild(opt);
+      });
+
+      dates.forEach(dt => {
+        const opt = document.createElement('option');
+        opt.value = dt;
+        opt.textContent = dt;
+        dateSelect.appendChild(opt);
+      });
+
+      // Restore selections
+      if (divisions.includes(prevDivVal)) divisionSelect.value = prevDivVal;
+      if (dates.includes(prevDateVal)) dateSelect.value = prevDateVal;
+
+      // 3. Render Views
+      renderTables(divisionSelect.value, dateSelect.value);
+      renderStandings();
+      renderPlayoffs();
+    });
+
+    function renderTables(divFilter, dateFilter) {
       const scheduleTbody = document.getElementById('schedule-tbody');
       const resultsTbody = document.getElementById('results-tbody');
 
       // Filter matches
-      const scheduledMatches = matches.filter(m => m.status !== 'completed');
-      const completedMatches = matches.filter(m => m.status === 'completed');
+      let filtered = allMatches;
+      if (divFilter && divFilter !== 'all') {
+        filtered = filtered.filter(m => m.division === divFilter);
+      }
+      if (dateFilter && dateFilter !== 'all') {
+        filtered = filtered.filter(m => m.date === dateFilter);
+      }
+
+      const scheduledMatches = filtered.filter(m => m.status !== 'completed');
+      const completedMatches = filtered.filter(m => m.status === 'completed');
 
       // Sort by Date then Time
       const matchSorter = (a, b) => {
@@ -226,16 +354,18 @@
 
       // Render Schedule
       if (scheduledMatches.length === 0) {
-        scheduleTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No upcoming matches scheduled.</td></tr>`;
+        scheduleTbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">No upcoming matches found matching filters.</td></tr>`;
       } else {
         scheduleTbody.innerHTML = scheduledMatches.map(m => {
           const statusText = m.status === 'live' ? 'LIVE' : 'Scheduled';
           const badgeClass = m.status === 'live' ? 'status-badge live' : 'status-badge scheduled';
           return `
             <tr>
+              <td style="font-weight: bold; color: var(--accent-cyan);">#${m.gameNumber || ''}</td>
               <td style="font-weight: 600; color: var(--text-muted);">${m.date || ''}</td>
               <td style="font-weight: bold; color: var(--accent-amber);">${m.time}</td>
               <td>Court ${m.courtId}</td>
+              <td style="font-weight: 600;">${m.division || 'Pro'}</td>
               <td style="font-weight: 600;">${m.teamA} <span style="color: var(--text-muted); font-weight: normal;">vs</span> ${m.teamB}</td>
               <td><span class="${badgeClass}">${statusText}</span></td>
             </tr>
@@ -245,20 +375,253 @@
 
       // Render Results
       if (completedMatches.length === 0) {
-        resultsTbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No results recorded today.</td></tr>`;
+        resultsTbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted);">No completed results found matching filters.</td></tr>`;
       } else {
         resultsTbody.innerHTML = completedMatches.map(m => `
           <tr>
+            <td style="font-weight: bold; color: var(--text-muted);">#${m.gameNumber || ''}</td>
             <td style="font-weight: 600; color: var(--text-muted);">${m.date || ''}</td>
             <td style="font-weight: bold; color: var(--text-muted);">${m.time}</td>
             <td>Court ${m.courtId}</td>
+            <td style="font-weight: 600;">${m.division || 'Pro'}</td>
             <td style="font-weight: 600;">${m.teamA} vs ${m.teamB}</td>
             <td style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan);">${m.scoreA} - ${m.scoreB}</td>
             <td><span class="status-badge completed">Completed</span></td>
           </tr>
         `).join('');
       }
-    });
+    }
+
+    function renderStandings() {
+      const container = document.getElementById('standings-container');
+      const completed = allMatches.filter(m => m.status === 'completed');
+
+      if (completed.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem;" class="glass-panel">
+            No completed matches yet. Complete matches in the controller or admin panel to see standings.
+          </div>
+        `;
+        return;
+      }
+
+      // Calculate standings stats
+      const standings = {}; // division -> teamName -> stats
+
+      allMatches.forEach(m => {
+        if (m.status !== 'completed') return;
+        
+        const div = m.division || 'Pro';
+        if (!standings[div]) standings[div] = {};
+
+        const teamA = m.teamA;
+        const teamB = m.teamB;
+
+        const initStats = (team) => {
+          if (!standings[div][team]) {
+            standings[div][team] = {
+              teamName: team, gp: 0, w: 0, l: 0, t: 0, otw: 0, otl: 0, pts: 0, gf: 0, ga: 0, gd: 0
+            };
+          }
+        };
+
+        initStats(teamA);
+        initStats(teamB);
+
+        const statsA = standings[div][teamA];
+        const statsB = standings[div][teamB];
+
+        statsA.gp++;
+        statsB.gp++;
+
+        statsA.gf += m.scoreA;
+        statsA.ga += m.scoreB;
+        statsB.gf += m.scoreB;
+        statsB.ga += m.scoreA;
+
+        // Check if game ended in Overtime or Shootout
+        const pLower = (m.period || '').toLowerCase();
+        const wasOT = pLower.includes('overtime') || pLower.includes('shootout') || pLower.includes('ot') || pLower.includes('so');
+
+        if (m.scoreA > m.scoreB) {
+          if (wasOT) {
+            statsA.otw++;
+            statsA.pts += 2;
+            statsB.otl++;
+            statsB.pts += 1;
+          } else {
+            statsA.w++;
+            statsA.pts += 3;
+            statsB.l++;
+          }
+        } else if (m.scoreB > m.scoreA) {
+          if (wasOT) {
+            statsB.otw++;
+            statsB.pts += 2;
+            statsA.otl++;
+            statsA.pts += 1;
+          } else {
+            statsB.w++;
+            statsB.pts += 3;
+            statsA.l++;
+          }
+        } else {
+          // Tie
+          statsA.t++;
+          statsA.pts += 1;
+          statsB.t++;
+          statsB.pts += 1;
+        }
+      });
+
+      // Render division tables
+      container.innerHTML = Object.keys(standings).sort().map(divName => {
+        const teams = Object.values(standings[divName]);
+        teams.forEach(t => t.gd = t.gf - t.ga);
+
+        // Sort by PTS desc, GD desc, GF desc
+        teams.sort((a, b) => {
+          if (b.pts !== a.pts) return b.pts - a.pts;
+          if (b.gd !== a.gd) return b.gd - a.gd;
+          return b.gf - a.gf;
+        });
+
+        const rowsHTML = teams.map((team, idx) => `
+          <tr>
+            <td style="font-weight: bold; color: var(--accent-cyan);">${idx + 1}</td>
+            <td style="font-weight: bold; color: white;">${team.teamName}</td>
+            <td>${team.gp}</td>
+            <td style="color:var(--accent-emerald); font-weight:700;">${team.w}</td>
+            <td style="color:var(--accent-rose); font-weight:700;">${team.l}</td>
+            <td>${team.t}</td>
+            <td>${team.otw}</td>
+            <td>${team.otl}</td>
+            <td style="font-size: 1.1rem; font-weight: 800; color: var(--accent-amber);">${team.pts}</td>
+            <td>${team.gf}</td>
+            <td>${team.ga}</td>
+            <td style="font-weight: 700; color: ${team.gd >= 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">${team.gd > 0 ? '+' + team.gd : team.gd}</td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="standings-division-group">
+            <div class="division-title">${divName} Division</div>
+            <div class="glass-panel" style="overflow-x: auto;">
+              <table class="schedule-table standings-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px;">Pos</th>
+                    <th>Team</th>
+                    <th>GP</th>
+                    <th>W</th>
+                    <th>L</th>
+                    <th>T</th>
+                    <th>OTW</th>
+                    <th>OTL</th>
+                    <th>PTS</th>
+                    <th>GF</th>
+                    <th>GA</th>
+                    <th>GD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHTML}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPlayoffs() {
+      const container = document.getElementById('playoffs-container');
+      const playoffMatches = allMatches.filter(m => m.gameType && m.gameType !== 'Round Robin');
+
+      if (playoffMatches.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem;" class="glass-panel">
+            No playoff matches scheduled. Schedule bracket/playoff games in the admin panel to view them.
+          </div>
+        `;
+        return;
+      }
+
+      // Group by Division, then by Game Type (Quarter-Final, Semi-Final, Final)
+      const groups = {}; // division -> gameType -> matches[]
+
+      playoffMatches.forEach(m => {
+        const div = m.division || 'Pro';
+        const type = m.gameType; // Semi-Final, Final etc
+
+        if (!groups[div]) groups[div] = {};
+        if (!groups[div][type]) groups[div][type] = [];
+
+        groups[div][type].push(m);
+      });
+
+      container.innerHTML = Object.keys(groups).sort().map(divName => {
+        const rounds = groups[divName];
+        
+        // Define round order for sorting playoffs chronologically
+        const roundOrder = ['Quarter-Final', 'Semi-Final', '3rd Place Playoff', 'Final'];
+        const sortedRounds = Object.keys(rounds).sort((a, b) => {
+          return roundOrder.indexOf(a) - roundOrder.indexOf(b);
+        });
+
+        const roundsHTML = sortedRounds.map(roundName => {
+          const matches = rounds[roundName];
+          const matchesHTML = matches.map(m => {
+            const isLive = m.status === 'live';
+            const isCompleted = m.status === 'completed';
+            
+            let scoreText = 'vs';
+            let statusBadge = '<span class="status-badge scheduled">Scheduled</span>';
+            
+            if (isLive) {
+              scoreText = `<span style="color:var(--accent-cyan); font-size:1.15rem; font-weight:800;">${m.scoreA} - ${m.scoreB}</span>`;
+              statusBadge = '<span class="status-badge live">LIVE</span>';
+            } else if (isCompleted) {
+              scoreText = `<span style="color:white; font-size:1.15rem; font-weight:800;">${m.scoreA} - ${m.scoreB}</span>`;
+              statusBadge = '<span class="status-badge completed">Final</span>';
+            }
+
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div style="flex:1;">
+                  <span style="font-weight:700; color:var(--text-muted); margin-right:1rem;">Game #${m.gameNumber || 'N/A'}</span>
+                  <span style="font-size:0.9rem; color:var(--text-muted);">${m.date} at ${m.time} (${m.courtId ? 'Court ' + m.courtId : 'TBD'})</span>
+                </div>
+                <div style="flex:2; text-align:center; font-weight:700;">
+                  <span style="color:${isCompleted && m.scoreA > m.scoreB ? 'var(--accent-cyan)' : 'white'};">${m.teamA}</span>
+                  <span style="margin: 0 1rem; color:var(--text-muted); font-weight:normal;">${scoreText}</span>
+                  <span style="color:${isCompleted && m.scoreB > m.scoreA ? 'var(--accent-cyan)' : 'white'};">${m.teamB}</span>
+                </div>
+                <div style="flex:1; text-align:right;">
+                  ${statusBadge}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="playoff-round-group" style="margin-bottom: 1.5rem;">
+              <div class="playoff-round-title">${roundName}</div>
+              <div>${matchesHTML}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div style="margin-bottom: 3rem;">
+            <div class="division-title">${divName} Playoffs</div>
+            <div class="playoff-rounds-container">
+              ${roundsHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
 
     connectWebSocket();
   </script>

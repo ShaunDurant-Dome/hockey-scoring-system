@@ -715,6 +715,109 @@ input:focus, select:focus {
   }
 }
 
+/* Tab Navigation Styles */
+.stats-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 0.5rem;
+}
+
+.stats-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.stats-tab:hover {
+  color: white;
+  background: rgba(255,255,255,0.05);
+}
+
+.stats-tab.active {
+  color: white;
+  background: var(--accent-indigo);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+/* Tab Panels */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Filters Layout */
+.filters-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filters-row select {
+  min-width: 180px;
+}
+
+/* Tournament Standings Layout */
+.standings-division-group {
+  margin-bottom: 3rem;
+}
+
+.division-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.standings-table th {
+  text-align: center;
+}
+
+.standings-table td {
+  text-align: center;
+}
+
+.standings-table th:nth-child(2),
+.standings-table td:nth-child(2) {
+  text-align: left; /* Align team name to the left */
+}
+
+/* Playoff Section Layout */
+.playoff-rounds-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.playoff-round-group {
+  background: rgba(30, 41, 59, 0.25);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.playoff-round-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--accent-amber);
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+}
+
 /* Footer style */
 footer {
   padding: 1.5rem;

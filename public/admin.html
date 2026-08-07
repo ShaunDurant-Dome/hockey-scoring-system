@@ -156,7 +156,37 @@
           </div>
         </div>
 
-        <!-- Row 2: Matchup details & action -->
+        <!-- Row 2: Tournament Info -->
+        <div class="schedule-form-row">
+          <div class="form-group">
+            <label for="sched-game-num">Game Number</label>
+            <input type="text" id="sched-game-num" placeholder="e.g. 1" value="1">
+          </div>
+          <div class="form-group">
+            <label for="sched-division">Division</label>
+            <input type="text" id="sched-division" placeholder="e.g. U18 Pro" list="divisions-list" value="U18 Pro">
+            <datalist id="divisions-list">
+              <option value="U14"></option>
+              <option value="U16"></option>
+              <option value="U18"></option>
+              <option value="Pro"></option>
+              <option value="Pro Men"></option>
+              <option value="Pro Women"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="sched-game-type">Game Type</label>
+            <select id="sched-game-type">
+              <option value="Round Robin">Round Robin</option>
+              <option value="Quarter-Final">Quarter-Final</option>
+              <option value="Semi-Final">Semi-Final</option>
+              <option value="3rd Place Playoff">3rd Place Playoff</option>
+              <option value="Final">Final</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 3: Matchup details & action -->
         <div class="schedule-form-row">
           <div class="form-group">
             <label for="sched-teamA">Home Team</label>
@@ -180,9 +210,12 @@
         <table class="schedule-table">
           <thead>
             <tr>
+              <th>Game #</th>
               <th>Date</th>
               <th>Time</th>
               <th>Court</th>
+              <th>Division</th>
+              <th>Game Type</th>
               <th>Matchup</th>
               <th>Status</th>
               <th>Actions</th>
@@ -313,6 +346,9 @@
       const date = document.getElementById('sched-date').value;
       const time = document.getElementById('sched-time').value.trim();
       const courtId = document.getElementById('sched-court').value;
+      const gameNumber = document.getElementById('sched-game-num').value.trim();
+      const division = document.getElementById('sched-division').value.trim();
+      const gameType = document.getElementById('sched-game-type').value;
       const teamA = document.getElementById('sched-teamA').value.trim();
       const teamB = document.getElementById('sched-teamB').value.trim();
 
@@ -326,13 +362,19 @@
         date: date,
         time: time,
         courtId: courtId,
+        gameNumber: gameNumber,
+        division: division || 'Pro',
+        gameType: gameType,
         teamA: teamA,
         teamB: teamB
       });
 
-      // Clear input fields (keep time/date)
+      // Clear team fields and auto-increment game number
       document.getElementById('sched-teamA').value = '';
       document.getElementById('sched-teamB').value = '';
+      if (gameNumber && !isNaN(gameNumber)) {
+        document.getElementById('sched-game-num').value = parseInt(gameNumber) + 1;
+      }
     });
 
     // WS states listener
@@ -365,7 +407,7 @@
       // 2. Render schedule table
       const scheduleTbody = document.getElementById('admin-schedule-tbody');
       if (matches.length === 0) {
-        scheduleTbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No matches scheduled. Use the form above to add games.</td></tr>`;
+        scheduleTbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">No matches scheduled. Use the form above to add games.</td></tr>`;
       } else {
         // Sort matches by date then time
         const sortedMatches = [...matches].sort((a, b) => {
@@ -400,9 +442,12 @@
 
           return `
             <tr>
+              <td style="font-weight: bold; color: var(--accent-cyan);">#${m.gameNumber || ''}</td>
               <td style="font-weight: 600; color: var(--text-muted);">${m.date || ''}</td>
               <td style="font-weight: bold; color: var(--accent-amber);">${m.time}</td>
               <td>Court ${m.courtId}</td>
+              <td style="font-weight: 600;">${m.division || 'Pro'}</td>
+              <td style="font-weight: 600;">${m.gameType || 'Round Robin'}</td>
               <td style="font-weight: 600;">${m.teamA} vs ${m.teamB}</td>
               <td><span class="${badgeClass}">${statusText}</span></td>
               <td>

@@ -40,7 +40,10 @@
     <!-- Court 1 -->
     <div id="court-card-1" class="court-tv-card glass-panel">
       <div class="court-tv-header">
-        <span class="court-tv-title">Court 1</span>
+        <div style="display:flex; flex-direction:column; text-align:left;">
+          <span class="court-tv-title">Court 1</span>
+          <span id="meta-court-1" style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-top:0.25rem; text-transform:uppercase;">Warmup</span>
+        </div>
         <span id="period-court-1" class="court-tv-period">-</span>
         <span id="status-court-1" class="court-tv-status status-warmup">WARMUP</span>
       </div>
@@ -69,7 +72,10 @@
     <!-- Court 2 -->
     <div id="court-card-2" class="court-tv-card glass-panel">
       <div class="court-tv-header">
-        <span class="court-tv-title">Court 2</span>
+        <div style="display:flex; flex-direction:column; text-align:left;">
+          <span class="court-tv-title">Court 2</span>
+          <span id="meta-court-2" style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-top:0.25rem; text-transform:uppercase;">Warmup</span>
+        </div>
         <span id="period-court-2" class="court-tv-period">-</span>
         <span id="status-court-2" class="court-tv-status status-warmup">WARMUP</span>
       </div>
@@ -98,7 +104,10 @@
     <!-- Court 3 -->
     <div id="court-card-3" class="court-tv-card glass-panel">
       <div class="court-tv-header">
-        <span class="court-tv-title">Court 3</span>
+        <div style="display:flex; flex-direction:column; text-align:left;">
+          <span class="court-tv-title">Court 3</span>
+          <span id="meta-court-3" style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-top:0.25rem; text-transform:uppercase;">Warmup</span>
+        </div>
         <span id="period-court-3" class="court-tv-period">-</span>
         <span id="status-court-3" class="court-tv-status status-warmup">WARMUP</span>
       </div>
@@ -153,12 +162,22 @@
         const scoreBEl = document.getElementById(`scoreB-val-${id}`);
         const periodEl = document.getElementById(`period-court-${id}`);
         const statusEl = document.getElementById(`status-court-${id}`);
+        const metaEl = document.getElementById(`meta-court-${id}`);
 
         if (!cardEl) continue;
 
         // Update Names
         teamANameEl.textContent = court.teamA;
         teamBNameEl.textContent = court.teamB;
+
+        // Update Metadata
+        if (metaEl) {
+          if (court.activeMatchId) {
+            metaEl.textContent = `${court.division || 'Pro'} • Game #${court.gameNumber || 'N/A'} (${court.gameType || 'Round Robin'})`;
+          } else {
+            metaEl.textContent = "Warmup / Open Court";
+          }
+        }
 
         // Check for score increase to trigger flash animation
         const prev = previousScores[id];

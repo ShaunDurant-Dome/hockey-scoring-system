@@ -233,7 +233,7 @@
       if (court.activeMatchId) {
         const activeMatchObj = matches.find(m => m.id === court.activeMatchId);
         if (activeMatchObj) {
-          activeMatchName.textContent = `${activeMatchObj.time} - ${activeMatchObj.teamA} vs ${activeMatchObj.teamB}`;
+          activeMatchName.textContent = `[${activeMatchObj.division || 'Pro'} • #${activeMatchObj.gameNumber || 'N/A'}] ${activeMatchObj.time} - ${activeMatchObj.teamA} vs ${activeMatchObj.teamB} (${activeMatchObj.gameType || 'Round Robin'})`;
           activeBanner.style.display = "block";
           submitFinalBtn.style.display = "block";
         } else {
@@ -266,7 +266,7 @@
         relevantMatches.forEach(m => {
           const option = document.createElement('option');
           option.value = m.id;
-          option.textContent = `[${m.date || ''} ${m.time}] ${m.teamA} vs ${m.teamB} (${m.status === 'live' ? 'ACTIVE' : 'Scheduled'})`;
+          option.textContent = `[${m.date || ''} ${m.time}] #${m.gameNumber || ''} ${m.division || 'Pro'} (${m.gameType || 'Round Robin'}): ${m.teamA} vs ${m.teamB} (${m.status === 'live' ? 'ACTIVE' : 'Scheduled'})`;
           selectScheduled.appendChild(option);
         });
 

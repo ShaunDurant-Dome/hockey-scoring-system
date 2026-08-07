@@ -18,6 +18,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 const courtDefaults = (id) => ({
   courtId: id,
   activeMatchId: null,
+  gameNumber: "",
+  division: "",
+  gameType: "Round Robin",
   teamA: `Court ${id} Home`,
   teamB: `Court ${id} Away`,
   scoreA: 0,
@@ -262,6 +265,9 @@ wss.on('connection', (ws) => {
             date: data.date || new Date().toISOString().split('T')[0],
             time: data.time || '18:00',
             courtId: parseInt(data.courtId) || 1,
+            gameNumber: data.gameNumber || "",
+            division: data.division || "Pro",
+            gameType: data.gameType || "Round Robin",
             teamA: data.teamA || `Team A`,
             teamB: data.teamB || `Team B`,
             scoreA: 0,
@@ -296,6 +302,9 @@ wss.on('connection', (ws) => {
 
             // Map match to court
             targetCourt.activeMatchId = targetMatch.id;
+            targetCourt.gameNumber = targetMatch.gameNumber || "";
+            targetCourt.division = targetMatch.division || "";
+            targetCourt.gameType = targetMatch.gameType || "Round Robin";
             targetCourt.teamA = targetMatch.teamA;
             targetCourt.teamB = targetMatch.teamB;
             targetCourt.scoreA = targetMatch.scoreA;
