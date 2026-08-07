@@ -236,15 +236,89 @@
       <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem;">
         Use the button below to test the stadium horn on this device. Ensure your speakers are turned on and the volume is up.
       </p>
-      <button id="btn-test-horn" class="btn btn-primary">
+      <button id="btn-test-horn" class="btn btn-secondary" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; font-weight:700;">
         📢 Play Test Horn on This Device
       </button>
+    </div>
+
+    <!-- Roster Manager Section -->
+    <div class="admin-schedule-section" style="margin-top: 4rem;">
+      <h2 style="font-size: 1.8rem; font-weight: 800; color: white; margin-bottom: 1rem;">Tournament Team Rosters</h2>
+      
+      <!-- Selection & Input Block -->
+      <div class="schedule-form glass-panel">
+        <!-- Row 1: Select Team -->
+        <div class="schedule-form-row">
+          <div class="form-group" style="grid-column: span 3;">
+            <label for="roster-team-select">Select Team to Manage</label>
+            <select id="roster-team-select" onchange="loadRosterManager()">
+              <option value="">-- Choose Team --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Add Player Input Form -->
+        <div class="schedule-form-row">
+          <div class="form-group">
+            <label for="roster-player-number">Jersey #</label>
+            <input type="number" id="roster-player-number" placeholder="e.g. 7" min="1" max="99">
+          </div>
+          <div class="form-group">
+            <label for="roster-player-name">Player Name</label>
+            <input type="text" id="roster-player-name" placeholder="e.g. Liam Smith">
+          </div>
+          <div class="form-group">
+            <label for="roster-player-position">Position</label>
+            <select id="roster-player-position">
+              <option value="Forward">Forward</option>
+              <option value="Midfielder">Midfielder</option>
+              <option value="Defender">Defender</option>
+              <option value="Goalkeeper">Goalkeeper</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 3: Goals & Save Button -->
+        <div class="schedule-form-row">
+          <div class="form-group">
+            <label for="roster-player-goals">Goals</label>
+            <input type="number" id="roster-player-goals" placeholder="0" min="0" value="0">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="visibility: hidden; display: block; margin-bottom: 0.2rem;">Save Player</label>
+            <button id="btn-save-player" class="btn btn-success" style="padding: 0.75rem; font-size: 0.95rem; width: 100%;">
+              💾 Save Player to Roster
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Roster List -->
+      <div class="glass-panel" style="overflow-x: auto; margin-bottom: 2rem; display:none;" id="roster-table-container">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width: 100px; text-align: center;">Jersey #</th>
+              <th>Player Name</th>
+              <th>Position</th>
+              <th style="width: 100px; text-align: center;">Goals</th>
+              <th style="width: 150px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="roster-tbody">
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted);">Select a team above to view players.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </main>
 
   <script src="app.js"></script>
   <script>
     let localCourtsData = {};
+    let localRostersData = {};
 
     // Play test horn locally
     document.getElementById('btn-test-horn').addEventListener('click', () => {
@@ -378,8 +452,9 @@
     });
 
     // WS states listener
-    onCourtState((courts, matches) => {
+    onCourtState((courts, matches, rosters) => {
       localCourtsData = courts;
+      localRostersData = rosters || {};
       
       // 1. Update Court overview cards
       for (const id in courts) {
@@ -459,7 +534,128 @@
           `;
         }).join('');
       }
+
+      // 3. Populate Roster Team Selector
+      const rosterTeamSelect = document.getElementById('roster-team-select');
+      const prevSelectedTeam = rosterTeamSelect.value;
+      
+      const allTeamsSet = new Set();
+      matches.forEach(m => {
+        if (m.teamA) allTeamsSet.add(m.teamA);
+        if (m.teamB) allTeamsSet.add(m.teamB);
+      });
+      const uniqueTeams = [...allTeamsSet].sort();
+      
+      rosterTeamSelect.innerHTML = '<option value="">-- Choose Team --</option>';
+      uniqueTeams.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        rosterTeamSelect.appendChild(opt);
+      });
+      
+      if (uniqueTeams.includes(prevSelectedTeam)) {
+        rosterTeamSelect.value = prevSelectedTeam;
+        renderRosterTable(prevSelectedTeam);
+      } else {
+        document.getElementById('roster-table-container').style.display = 'none';
+      }
     });
+
+    // --- Roster Manager Helper Functions ---
+    function loadRosterManager() {
+      const teamName = document.getElementById('roster-team-select').value;
+      if (!teamName) {
+        document.getElementById('roster-table-container').style.display = 'none';
+        return;
+      }
+      renderRosterTable(teamName);
+    }
+
+    function renderRosterTable(teamName) {
+      const container = document.getElementById('roster-table-container');
+      const tbody = document.getElementById('roster-tbody');
+      container.style.display = 'block';
+
+      const roster = localRostersData[teamName] || [];
+      if (roster.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No custom players configured yet. Add players using the form above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = roster.map(p => `
+        <tr>
+          <td style="font-weight: 800; color: var(--accent-amber); text-align: center;">#${p.number}</td>
+          <td style="font-weight: 700; color: white;">${p.name}</td>
+          <td>${p.position}</td>
+          <td style="font-weight: 800; color: var(--accent-cyan); text-align: center;">${p.goals}</td>
+          <td>
+            <div style="display:flex; gap:0.25rem;">
+              <button class="btn btn-secondary btn-mini" onclick="editPlayer('${p.number}', '${p.name.replace(/'/g, "\\'")}', '${p.position}', ${p.goals})">Edit</button>
+              <button class="btn btn-danger btn-mini" onclick="deletePlayer('${p.number}')">Remove</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Save Player Event Listener
+    document.getElementById('btn-save-player').addEventListener('click', () => {
+      const teamName = document.getElementById('roster-team-select').value;
+      if (!teamName) {
+        alert("Please select a team from the dropdown first.");
+        return;
+      }
+
+      const number = document.getElementById('roster-player-number').value.trim();
+      const name = document.getElementById('roster-player-name').value.trim();
+      const position = document.getElementById('roster-player-position').value;
+      const goals = document.getElementById('roster-player-goals').value.trim();
+
+      if (!number || !name) {
+        alert("Please specify Jersey Number and Player Name.");
+        return;
+      }
+
+      sendAction({
+        action: 'save_player',
+        teamName: teamName,
+        player: {
+          number: parseInt(number),
+          name: name,
+          position: position,
+          goals: parseInt(goals) || 0
+        }
+      });
+
+      // Clear inputs except selection
+      document.getElementById('roster-player-number').value = '';
+      document.getElementById('roster-player-name').value = '';
+      document.getElementById('roster-player-goals').value = '0';
+    });
+
+    function editPlayer(number, name, position, goals) {
+      document.getElementById('roster-player-number').value = number;
+      document.getElementById('roster-player-name').value = name;
+      document.getElementById('roster-player-position').value = position;
+      document.getElementById('roster-player-goals').value = goals;
+      
+      document.getElementById('roster-player-number').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deletePlayer(number) {
+      const teamName = document.getElementById('roster-team-select').value;
+      if (!teamName) return;
+
+      const confirmed = confirm(`Are you sure you want to remove jersey #${number} from the ${teamName} roster?`);
+      if (confirmed) {
+        sendAction({
+          action: 'delete_player',
+          teamName: teamName,
+          number: parseInt(number)
+        });
+      }
+    }
 
     // Start Socket connection
     connectWebSocket();

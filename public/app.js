@@ -6,6 +6,7 @@ let hornCallback = null;
 let connectionCallback = null;
 let courtsData = {};
 let matchesData = [];
+let rostersData = {};
 let timerIntervals = {};
 
 // Initialize Web Socket client
@@ -43,7 +44,8 @@ function connectWebSocket() {
       if (data.type === 'state') {
         courtsData = data.courts;
         matchesData = data.matches || [];
-        if (courtStateCallback) courtStateCallback(courtsData, matchesData);
+        rostersData = data.rosters || {};
+        if (courtStateCallback) courtStateCallback(courtsData, matchesData, rostersData);
         syncTimers();
       } else if (data.type === 'horn') {
         if (hornCallback) hornCallback(data.courtId, data.auto);

@@ -293,6 +293,7 @@
   <script>
     let allMatches = [];
     let allCourts = {};
+    let allRosters = {};
     let activeModalTeam = '';
     let activeModalDivision = '';
 
@@ -312,7 +313,8 @@
       renderTables(divFilter, dateFilter);
     }
 
-    onCourtState((courts, matches) => {
+    onCourtState((courts, matches, rosters) => {
+      allRosters = rosters || {};
       allMatches = matches;
       allCourts = courts;
 
@@ -811,7 +813,10 @@
 
     function renderModalRoster() {
       const tbody = document.getElementById('modal-roster-tbody');
-      const roster = getFictionalRoster(activeModalTeam);
+      // Use custom roster if configured by admin, otherwise fallback to deterministic mock roster
+      const roster = (allRosters[activeModalTeam] && allRosters[activeModalTeam].length > 0) 
+        ? allRosters[activeModalTeam] 
+        : getFictionalRoster(activeModalTeam);
       
       tbody.innerHTML = roster.map(p => `
         <tr>

@@ -39,7 +39,8 @@ let db = {
     1: courtDefaults(1),
     2: courtDefaults(2),
     3: courtDefaults(3)
-  }
+  },
+  rosters: {}
 };
 
 // Database persistence helpers
@@ -52,6 +53,7 @@ function loadDatabase() {
       // Merge matches and courts safety checks
       db.matches = loaded.matches || [];
       db.courts = loaded.courts || {};
+      db.rosters = loaded.rosters || {};
       
       // Ensure courts are initialized properly and any running timers are paused (safety after crash/restart)
       for (let i = 1; i <= 3; i++) {
@@ -112,7 +114,8 @@ function broadcastState() {
   broadcast({
     type: 'state',
     courts: db.courts,
-    matches: db.matches
+    matches: db.matches,
+    rosters: db.rosters || {}
   });
 }
 
@@ -154,7 +157,8 @@ wss.on('connection', (ws) => {
   ws.send(JSON.stringify({
     type: 'state',
     courts: db.courts,
-    matches: db.matches
+    matches: db.matches,
+    rosters: db.rosters || {}
   }));
 
   ws.on('message', (message) => {
@@ -354,6 +358,43 @@ wss.on('connection', (ws) => {
             broadcastState();
           }
           break;
+
+        case 'save_player': {
+          const { teamName, player } = data;
+          if (teamName && player) {
+            db.rosters = db.rosters || {};
+            if (!db.rosters[teamName]) {
+              db.rosters[teamName] = [];
+            }
+            
+            const pNum = parseInt(player.number);
+            const pName = (player.name || '').trim();
+            const pPos = (player.position || 'Forward').trim();
+            const pGoals = parseInt(player.goals) || 0;
+            
+            const existingIdx = db.rosters[teamName].findIndex(p => p.number === pNum);
+            if (existingIdx !== -1) {
+              db.rosters[teamName][existingIdx] = { number: pNum, name: pName, position: pPos, goals: pGoals };
+            } else {
+              db.rosters[teamName].push({ number: pNum, name: pName, position: pPos, goals: pGoals });
+            }
+            
+            db.rosters[teamName].sort((a, b) => a.number - b.number);
+            saveDatabase();
+            broadcastState();
+          }
+          break;
+        }
+
+        case 'delete_player': {
+          const { teamName, number } = data;
+          if (teamName && db.rosters && db.rosters[teamName]) {
+            db.rosters[teamName] = db.rosters[teamName].filter(p => p.number !== parseInt(number));
+            saveDatabase();
+            broadcastState();
+          }
+          break;
+        }
           
         default:
           console.warn('Unknown action received:', data.action);
